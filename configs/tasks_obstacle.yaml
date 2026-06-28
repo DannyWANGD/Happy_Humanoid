@@ -1,0 +1,7 @@
+tasks:
+  - id: obstacle_green_marker
+    goal: "走到绿色标点，过程中注意避开红色的箱子"
+    scene:
+      target_color: green
+      obstacle_color: red
+      random_obstacles: 2

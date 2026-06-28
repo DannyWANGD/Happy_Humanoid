@@ -1,0 +1,14 @@
+isaac:
+  backend: fallback
+  headless: false
+  device: cuda:0
+  seed: 7
+
+environments:
+  flat_velocity: Isaac-Velocity-Flat-G1-v0
+  rough_velocity: Isaac-Velocity-Rough-G1-v0
+  pick_place: Isaac-PickPlace-G1-InspireFTP-Abs-v0
+
+fallback_preview:
+  dt: 0.02
+  nominal_height_m: 0.78

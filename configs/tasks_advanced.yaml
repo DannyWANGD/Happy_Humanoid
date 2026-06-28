@@ -1,0 +1,5 @@
+tasks:
+  - id: advanced_speed_guard
+    goal: "先慢速向前走，如果速度超过1m/s就立即减速，然后停止"
+  - id: advanced_squat_stand
+    goal: "先蹲下，再起立"

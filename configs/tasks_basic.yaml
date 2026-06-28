@@ -1,0 +1,7 @@
+tasks:
+  - id: basic_stand
+    goal: "平稳起立"
+  - id: basic_turn_90
+    goal: "让机器人向左转90度并停下"
+  - id: basic_walk_10_steps
+    goal: "向前走10步停下"

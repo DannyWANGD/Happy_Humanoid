@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+logs/
+artifacts/
+videos/
+outputs/
+runs/
+wandb/
+
+.env
+.env.*
+
+# Local IDE/cache files
+.vscode/
+.idea/
+
+# Isaac/robotics generated assets
+.pretrained_checkpoints/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.usd
+*.usda
+*.usdc
+
+# OS/editor noise
+.DS_Store
+*~

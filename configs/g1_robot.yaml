@@ -1,0 +1,11 @@
+robot:
+  name: unitree_g1
+  nominal_height_m: 0.78
+  dof_note: "G1 variants expose roughly 23-43 actuated degrees of freedom."
+  default_env: Isaac-Velocity-Flat-G1-v0
+  rough_env: Isaac-Velocity-Rough-G1-v0
+
+control:
+  action_mode: skill_command
+  low_level_policy: isaac_lab_pretrained_or_pd_preview
+  command_hz: 50

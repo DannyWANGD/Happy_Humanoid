@@ -1,0 +1,13 @@
+planner:
+  provider: fallback
+  model: optional-openai-compatible-model
+  max_replans: 3
+  temperature: 0.2
+
+logging:
+  log_dir: logs
+  save_replay: true
+
+prompts:
+  style: closed_loop_robotics
+  require_json_plan: true
