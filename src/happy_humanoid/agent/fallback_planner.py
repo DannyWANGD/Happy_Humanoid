@@ -79,7 +79,7 @@ class FallbackPlanner:
                     PlanStep("stop", {}, "max_speed <= 0.1", "stop_and_replan"),
                     PlanStep(
                         "walk_velocity",
-                        {"vx": 0.55, "duration": 2.5},
+                        {"vx": 0.55, "duration": 3.0},
                         "distance > 1.0 and max_speed <= 1.0",
                         "stop_and_replan",
                     ),

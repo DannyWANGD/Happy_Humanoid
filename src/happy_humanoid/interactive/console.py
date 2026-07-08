@@ -165,8 +165,9 @@ class IsaacTwinConsole:
             print("\n[SUMMARY]")
             print(
                 f"success={event.get('success')} repairs={summary.get('repairs')} "
-                f"max_speed={summary.get('max_speed')} collisions={summary.get('collisions')} "
-                f"sim_time={summary.get('sim_time')}"
+                f"peak_speed={summary.get('peak_speed', summary.get('max_speed'))} "
+                f"final_speed={summary.get('final_speed')} collisions={summary.get('collisions')} "
+                f"sim_time={summary.get('sim_time')} {_format_summary_extras(summary)}"
             )
 
     def _render_step(self, event: dict[str, Any]) -> None:
@@ -291,6 +292,21 @@ def _format_state(state: dict[str, Any]) -> str:
         f"rpy=({math.degrees(rpy[0]):.1f}deg, {math.degrees(rpy[1]):.1f}deg, {math.degrees(rpy[2]):.1f}deg) "
         f"speed={speed:.2f}m/s collision={state.get('collision')} flags={state.get('safety_flags', [])}"
     )
+
+
+def _format_summary_extras(summary: dict[str, Any]) -> str:
+    keys = [
+        "yaw_error_deg",
+        "target_yaw_deg",
+        "steps_completed",
+        "distance",
+        "target_distance",
+        "path_length",
+        "rerouted",
+        "min_obstacle_distance",
+    ]
+    extras = {key: summary[key] for key in keys if key in summary}
+    return _format_args(extras) if extras else ""
 
 
 def _default_checkpoint() -> str:

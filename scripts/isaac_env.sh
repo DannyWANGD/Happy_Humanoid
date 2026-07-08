@@ -16,6 +16,7 @@ export LD_LIBRARY_PATH="${CONDA_PREFIX_PATH}/lib:/usr/lib/x86_64-linux-gnu:${LD_
 export PYTHONPATH="${REPO_ROOT}/src:${PYTHONPATH:-}"
 
 mkdir -p "${MPLCONFIGDIR}"
+cd "${REPO_ROOT}"
 
 exec conda run --no-capture-output -n "${CONDA_ENV}" env \
   TERM="${TERM}" \

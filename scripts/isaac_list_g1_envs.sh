@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-"$(dirname "${BASH_SOURCE[0]}")/isaac_env.sh" "$(dirname "${BASH_SOURCE[0]}")/isaac_list_g1_envs.py"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+"${SCRIPT_DIR}/require_isaac_cuda.sh"
+"${SCRIPT_DIR}/isaac_env.sh" "${SCRIPT_DIR}/isaac_list_g1_envs.py"

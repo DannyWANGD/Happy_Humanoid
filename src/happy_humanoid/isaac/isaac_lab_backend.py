@@ -310,12 +310,19 @@ class IsaacLabG1Backend:
         waypoints.append(target_xy)
 
         path_length = 0.0
+        max_speed = 0.0
         min_obstacle_distance = float("inf")
         previous = start
         for waypoint in waypoints:
             path_length += math.hypot(waypoint[0] - previous[0], waypoint[1] - previous[1])
-            self._drive_to_world_point(waypoint, speed=float(args.get("speed", 0.35)), timeout_s=float(args.get("timeout_s", 10.0)))
+            drive_metrics = self._drive_to_world_point(
+                waypoint,
+                speed=float(args.get("speed", 0.35)),
+                timeout_s=float(args.get("timeout_s", 10.0)),
+            )
+            max_speed = max(max_speed, drive_metrics["max_speed"])
             state = self.get_state()
+            max_speed = max(max_speed, math.hypot(state.base_velocity[0], state.base_velocity[1]))
             min_obstacle_distance = min(min_obstacle_distance, self._nearest_scene_obstacle_distance(state.base_position[:2], obstacles))
             previous = state.base_position[:2]
 
@@ -328,6 +335,7 @@ class IsaacLabG1Backend:
             "path_length": path_length,
             "rerouted": rerouted,
             "min_obstacle_distance": min_obstacle_distance if min_obstacle_distance != float("inf") else None,
+            "max_speed": max_speed,
             "collision": collision,
         }
         status = "success" if target_distance < 0.8 and not collision else "failed"
@@ -389,14 +397,18 @@ class IsaacLabG1Backend:
                 )
             cfg.func(f"{root}/{obj.object_id}", cfg, translation=tuple(obj.position))
 
-    def _drive_to_world_point(self, waypoint_xy: list[float], speed: float = 0.35, timeout_s: float = 10.0) -> None:
+    def _drive_to_world_point(self, waypoint_xy: list[float], speed: float = 0.35, timeout_s: float = 10.0) -> dict[str, float]:
         elapsed = 0.0
         chunk = 0.35
+        max_speed = 0.0
+        final_distance = float("inf")
         while elapsed < timeout_s:
             state = self.get_state()
+            max_speed = max(max_speed, math.hypot(state.base_velocity[0], state.base_velocity[1]))
             dx = waypoint_xy[0] - state.base_position[0]
             dy = waypoint_xy[1] - state.base_position[1]
             distance = math.hypot(dx, dy)
+            final_distance = distance
             if distance < 0.45:
                 break
             ux = dx / max(distance, 1e-6)
@@ -406,7 +418,10 @@ class IsaacLabG1Backend:
             vy_body = speed * (-math.sin(yaw) * ux + math.cos(yaw) * uy)
             self.set_velocity_command(vx_body, vy_body, 0.0, chunk)
             self._step_for_duration(chunk, require_policy=True)
+            after = self.get_state()
+            max_speed = max(max_speed, math.hypot(after.base_velocity[0], after.base_velocity[1]))
             elapsed += chunk
+        return {"max_speed": max_speed, "final_distance": final_distance}
 
     def _find_object(self, color: str) -> SceneObject | None:
         for obj in self._scene_objects:
